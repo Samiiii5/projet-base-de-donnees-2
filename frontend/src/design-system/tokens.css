@@ -1,0 +1,119 @@
+/*
+  Design system des Centres de Santé INP-HB.
+  Source unique des couleurs, rayons, ombres et mouvements. Les composants
+  (ui.jsx) n'emploient que ces jetons ; aucun écran ne définit sa propre couleur.
+  Tous les couples texte / fond ci-dessous respectent WCAG AA (4,5:1).
+*/
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Surfaces */
+  --color-fond: #f5f8f8;
+  --color-carte: #ffffff;
+  --color-creux: #eef3f3;
+  --color-trait: #dfe7e7;
+  --color-trait-fort: #c3d0d0;
+
+  /* Encres */
+  --color-encre: #17302f;
+  --color-encre-2: #4a6160;
+  --color-encre-3: #5f7574;
+
+  /* Accent bleu-vert */
+  --color-accent: #0f766e;
+  --color-accent-fort: #0b5d57;
+  --color-accent-doux: #e2f2f0;
+  --color-accent-trait: #a9d6d1;
+
+  /* États : fond pastel + encre foncée assortie */
+  --color-info: #1d4f91;
+  --color-info-doux: #e6eefa;
+  --color-attente: #8a4b08;
+  --color-attente-doux: #fdf1dc;
+  --color-succes: #1b6440;
+  --color-succes-doux: #e3f4ea;
+  --color-alerte: #a92b2b;
+  --color-alerte-doux: #fcebea;
+  --color-violet: #5b3f94;
+  --color-violet-doux: #efeafa;
+  --color-neutre: #4a6160;
+  --color-neutre-doux: #e9efef;
+
+  /* Graphiques : couples contrôlés pour les daltonismes courants */
+  --color-serie-1: #00948b;
+  --color-serie-2: #e2703a;
+  --color-serie-3: #5b63d6;
+  --color-serie-4: #d99a00;
+
+  --radius-champ: 0.625rem;
+  --radius-carte: 1rem;
+
+  --shadow-carte: 0 1px 2px rgb(23 48 47 / 0.04), 0 4px 16px -6px rgb(23 48 47 / 0.07);
+  --shadow-flottant: 0 4px 12px rgb(23 48 47 / 0.08), 0 20px 48px -12px rgb(23 48 47 / 0.22);
+
+  --ease-doux: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-fond);
+    color: var(--color-encre);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled), [role='button'], summary, label:has(input[type='checkbox'], input[type='radio']) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  ::placeholder { color: var(--color-encre-3); opacity: 1; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+/* Champs de saisie */
+@utility champ {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-trait-fort);
+  border-radius: var(--radius-champ);
+  background: var(--color-carte);
+  padding: 0.55rem 0.8rem;
+  font-size: 0.9375rem;
+  color: var(--color-encre);
+  transition: border-color 150ms, box-shadow 150ms;
+  &:hover:not(:disabled) { border-color: var(--color-encre-3); }
+  &:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-doux); }
+  &:disabled { background: var(--color-creux); color: var(--color-encre-3); }
+}
+
+/* Fenêtres : l'ouverture ET la fermeture sont animées */
+@utility fenetre {
+  opacity: 0;
+  transition: opacity 200ms, transform 260ms var(--ease-doux), overlay 260ms allow-discrete, display 260ms allow-discrete;
+  &::backdrop { background: rgb(16 38 37 / 0); transition: background 220ms, overlay 260ms allow-discrete, display 260ms allow-discrete; }
+  &[open] { opacity: 1; transform: none; }
+  &[open]::backdrop { background: rgb(16 38 37 / 0.38); }
+}
+@utility fenetre-centre { transform: translateY(14px) scale(0.985); }
+@utility fenetre-tiroir { transform: translateX(48px); }
+
+@starting-style {
+  dialog.fenetre[open] { opacity: 0; }
+  dialog.fenetre[open]::backdrop { background: rgb(16 38 37 / 0); }
+  dialog.fenetre-centre[open] { transform: translateY(14px) scale(0.985); }
+  dialog.fenetre-tiroir[open] { transform: translateX(48px); }
+}
+
+@utility apparition { animation: apparition 180ms var(--ease-doux); }
+@keyframes apparition { from { opacity: 0; transform: translateY(-6px); } }
+
+@utility squelette {
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, var(--color-creux) 25%, #f8fbfb 50%, var(--color-creux) 75%);
+  background-size: 200% 100%;
+  animation: squelette 1.4s linear infinite;
+}
+@keyframes squelette { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

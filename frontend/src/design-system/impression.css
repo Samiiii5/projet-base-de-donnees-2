@@ -1,0 +1,26 @@
+/* Impression sélective : seul le document demandé part à l'imprimante. */
+#impression { display: none; }
+
+@media print {
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  html, body { background: #fff; }
+  #root { display: none !important; }
+  #impression { display: block; }
+}
+
+.feuille { color: #111; font-size: 10.5pt; line-height: 1.5; }
+.feuille header { display: flex; justify-content: space-between; gap: 16mm; border-bottom: 1.5pt solid #0f766e; padding-bottom: 4mm; }
+.feuille header p { margin: 0; }
+.feuille h1 { font-size: 17pt; font-weight: 700; text-align: center; margin: 9mm 0 7mm; }
+.feuille h2 { font-size: 11pt; font-weight: 700; color: #0b5d57; margin: 6mm 0 1.5mm; break-after: avoid; }
+.feuille .identite { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 10mm; border: 0.75pt solid #c3d0d0; border-radius: 2mm; padding: 4mm; }
+.feuille .identite b { font-weight: 600; }
+.feuille table { width: 100%; border-collapse: collapse; margin-top: 2mm; }
+.feuille th, .feuille td { border: 0.5pt solid #b5c4c4; padding: 1.8mm 2.2mm; text-align: left; vertical-align: top; }
+.feuille th { background: #eef3f3; font-weight: 600; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.feuille tr { break-inside: avoid; }
+.feuille p.libre { white-space: pre-wrap; margin: 0; }
+.feuille .corps { font-size: 12pt; line-height: 2; }
+.feuille .signature { margin: 16mm 0 0 auto; width: 70mm; text-align: center; break-inside: avoid; }
+.feuille .signature div { height: 22mm; }
+.feuille footer { margin-top: 12mm; border-top: 0.5pt solid #c3d0d0; padding-top: 2mm; font-size: 8pt; color: #555; }
